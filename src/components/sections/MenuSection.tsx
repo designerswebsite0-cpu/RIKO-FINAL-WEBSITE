@@ -224,7 +224,7 @@ export function MenuSection() {
                     
                     {/* Floating Price Pill */}
                     <span className="absolute top-2.5 right-2.5 bg-[#160205]/90 backdrop-blur-md text-[#DF9F7E] font-bold text-xs px-2.5 py-1 rounded-full border border-[#DF9F7E]/40 shadow-lg">
-                      ₹{item.price}
+                      {item.price}
                     </span>
                   </div>
 

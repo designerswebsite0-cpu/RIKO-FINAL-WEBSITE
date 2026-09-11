@@ -613,7 +613,7 @@ function MenuItemEditor({
           <p className="mt-1 line-clamp-1 text-xs text-sand/45">{item.description}</p>
         </div>
         <span className="text-sm text-sand/60">{item.category}</span>
-        <span className="font-medium text-[#DF9F7E]">₹{item.price}</span>
+        <span className="font-medium text-[#DF9F7E]">{item.price}</span>
         <span className={`w-fit border px-3 py-1 text-[10px] uppercase tracking-[0.22em] ${statusTone(item.status)}`}>
           {item.status}
         </span>

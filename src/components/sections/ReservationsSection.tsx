@@ -355,8 +355,18 @@ export function ReservationsSection() {
                   )}
                 </button>
 
-                {/* Fine print */}
-                <p className="text-center text-[10px] text-white/40 pt-1">
+                {/* Fine print & Privacy agreement */}
+                <p className="text-center text-[10px] text-white/50 pt-2 leading-relaxed">
+                  By requesting a reservation, you agree to our{" "}
+                  <Link href="/privacy" className="text-[#DF9F7E] underline hover:text-white transition-colors">
+                    Privacy Policy
+                  </Link>{" "}
+                  &amp;{" "}
+                  <Link href="/terms" className="text-[#DF9F7E] underline hover:text-white transition-colors">
+                    Terms
+                  </Link>.
+                </p>
+                <p className="text-center text-[10px] text-white/40 pt-0.5">
                   Same-day bookings? Call{" "}
                   <a href="tel:+919972540238" className="text-[#DF9F7E] font-medium hover:underline">
                     +91 99725 40238

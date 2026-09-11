@@ -45,6 +45,8 @@ export function Footer() {
                 { label: "Experience", to: "/experience" },
                 { label: "Featured", to: "/featured" },
                 { label: "Social Media", to: "/social" },
+                { label: "Privacy Policy", to: "/privacy" },
+                { label: "Terms & Conditions", to: "/terms" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link href={l.to} className="text-white/80 hover:text-[#DF9F7E] transition-colors">
@@ -85,6 +87,11 @@ export function Footer() {
         <div className="hairline bg-[#DF9F7E]/20 mb-8" />
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] tracking-[0.3em] uppercase text-white/60">
           <span>&copy; {new Date().getFullYear()} RIKO • Crafted with fire</span>
+          <div className="flex items-center gap-6 text-[10px] tracking-[0.2em] uppercase text-white/70">
+            <Link href="/privacy" className="hover:text-[#DF9F7E] transition-colors">Privacy Policy</Link>
+            <span>•</span>
+            <Link href="/terms" className="hover:text-[#DF9F7E] transition-colors">Terms & Conditions</Link>
+          </div>
           <span className="font-serif normal-case tracking-normal italic text-white/70">
             Bengaluru • UB City
           </span>

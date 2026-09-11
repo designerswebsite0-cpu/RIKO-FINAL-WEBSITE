@@ -242,63 +242,13 @@ export function ScrollReelTestimonials({
       tabIndex={0}
       onKeyDown={onKeyDown}
       className={cn(
-        "relative flex w-full max-w-[1060px] flex-col items-stretch gap-2.5 overflow-hidden rounded-xl border border-accent/25 bg-gradient-to-br from-cocoa/90 via-cocoa/75 to-terracotta/25 shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-[320px] md:flex-row",
+        "relative flex w-full max-w-[700px] flex-col items-center overflow-hidden rounded-2xl border border-accent/25 bg-gradient-to-br from-cocoa/90 via-cocoa/75 to-terracotta/25 p-8 sm:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
-      {/* Reel section */}
-      <div
-        aria-hidden="true"
-        className="relative h-56 w-full shrink-0 self-stretch overflow-hidden md:h-auto md:w-[380px]"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)",
-          WebkitMaskComposite: "source-in",
-          maskComposite: "intersect",
-        }}
-      >
-        <div className="absolute inset-0 flex items-center justify-center gap-2">
-          {/* Left column */}
-          <div
-            className="flex shrink-0 flex-col gap-2 will-change-transform motion-reduce:[transition:none!important]"
-            style={colStyle(sideY)}
-          >
-            {Array.from({ length: sideCellCount }).map((_, i) => (
-              <Cell key={i} />
-            ))}
-          </div>
-
-          {/* Middle column */}
-          <div
-            className="flex shrink-0 flex-col gap-2 will-change-transform motion-reduce:[transition:none!important]"
-            style={colStyle(middleY)}
-          >
-            {middleItems.map((item, i) =>
-              item.type === "featured" ? (
-                <Featured key={i} src={testimonials[item.i].image} alt={testimonials[item.i].alt} />
-              ) : (
-                <Cell key={i} />
-              ),
-            )}
-          </div>
-
-          {/* Right column */}
-          <div
-            className="flex shrink-0 flex-col gap-2 will-change-transform motion-reduce:[transition:none!important]"
-            style={colStyle(sideY)}
-          >
-            {Array.from({ length: sideCellCount }).map((_, i) => (
-              <Cell key={i} />
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Content section */}
-      <div className="flex min-w-0 flex-1 flex-col justify-between self-stretch px-5 py-7 md:py-10">
-        <div className="flex flex-col gap-[9px]">
+      <div className="flex w-full min-w-0 flex-1 flex-col items-center text-center justify-between">
+        <div className="flex flex-col items-center gap-[9px]">
           <svg
             className="block h-12 w-12 text-accent/50"
             viewBox="0 0 24 24"

@@ -105,29 +105,15 @@ export default function LoadingScreen() {
           <p
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "13px",
-              letterSpacing: "0.5em",
-              textTransform: "uppercase",
-              color: "#DF9F7E",
-              fontWeight: 300,
-              opacity: 0.9,
-            }}
-          >
-            Peruvian · Latin · Fire
-          </p>
-          <p
-            style={{
-              marginTop: "8px",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: "10px",
+              fontSize: "14px",
               letterSpacing: "0.4em",
               textTransform: "uppercase",
-              color: "#FAF4EA",
-              fontWeight: 300,
-              opacity: 0.35,
+              color: "#DF9F7E",
+              fontWeight: 400,
+              opacity: 0.95,
             }}
           >
-            UB City · Bengaluru
+            south american cuisine
           </p>
         </div>
       </div>

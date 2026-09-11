@@ -4,6 +4,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { Footer } from "./Footer";
 import { NavigationBar } from "./NavigationBar";
 import { ScrollProgressBar } from "./ScrollProgressBar";
+import { PrivacyConsentBanner } from "@/components/ui/PrivacyConsentBanner";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   useReveal();
@@ -14,6 +15,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <NavigationBar />
       {children}
       <Footer />
+      <PrivacyConsentBanner />
     </main>
   );
 }
