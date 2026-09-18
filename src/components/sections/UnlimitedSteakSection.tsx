@@ -133,18 +133,17 @@ export function UnlimitedSteakSection() {
   const activeCut = ROTATING_CUTS[currentIndex];
 
   return (
-    <div className="relative bg-[#38060D] text-white selection:bg-[#DF9F7E]/30 overflow-x-hidden">
+    <div id="unlimited-steaks" className="relative bg-transparent text-white selection:bg-[#DF9F7E]/30 overflow-x-hidden">
       
       {/* ═══════════════════════════════════════════════════════════════════
-          SCREEN 1: EXPANDED BIG STEAK HERO & POLISHED EDITORIAL LAYOUT
+          SCREEN 1: EXPANDED BIG STEAK HERO (FIXED GRADIENT FLOW)
           ═══════════════════════════════════════════════════════════════════ */}
       <section
         id="unlimited-steaks-hero"
-        className="relative h-[100dvh] min-h-[620px] max-h-[100dvh] flex flex-col justify-between items-center pt-14 pb-4 px-4 sm:px-6 bg-gradient-to-b from-[#5E0B16] via-[#3E070E] to-[#1C0206] overflow-hidden"
+        className="relative h-[100dvh] min-h-[620px] max-h-[100dvh] flex flex-col justify-between items-center pt-14 pb-4 px-4 sm:px-6 bg-transparent overflow-hidden"
       >
-        {/* Soft Studio Lighting & Warm Spotlight */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] max-w-[1000px] h-[70vh] bg-[radial-gradient(circle,_rgba(255,160,110,0.3)_0%,_rgba(180,30,48,0.3)_45%,_transparent_75%)] pointer-events-none blur-3xl" />
-        <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-black/40 to-transparent pointer-events-none" />
+        {/* Soft Studio Lighting & Ambient Radial Spotlight */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] max-w-[1000px] h-[70vh] bg-[radial-gradient(circle,_rgba(223,159,126,0.18)_0%,_rgba(158,35,54,0.15)_45%,_transparent_75%)] pointer-events-none blur-3xl" />
 
         {/* ── 1. TOP HEADER & SCHEDULE ── */}
         <div className="relative z-10 w-full text-center flex flex-col items-center shrink-0">
@@ -162,10 +161,10 @@ export function UnlimitedSteakSection() {
           </h1>
 
           <div className="flex items-center justify-center gap-2 mt-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/50 border border-white/15 text-[11px] sm:text-xs text-[#FAF4EA] font-medium tracking-wide backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/45 border border-white/15 text-[11px] sm:text-xs text-[#FAF4EA] font-medium tracking-wide backdrop-blur-md">
               <Calendar size={12} className="text-[#DF9F7E]" /> Monday to Friday
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/50 border border-white/15 text-[11px] sm:text-xs text-[#FAF4EA] font-medium tracking-wide backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/45 border border-white/15 text-[11px] sm:text-xs text-[#FAF4EA] font-medium tracking-wide backdrop-blur-md">
               <Clock size={12} className="text-[#DF9F7E]" /> 12:30 PM to 4:00 PM
             </span>
           </div>
@@ -174,7 +173,7 @@ export function UnlimitedSteakSection() {
         {/* ── 2. THE STEAK: EXPANDED BIGGER CENTERPIECE (3-SECOND AUTO TRANSITION) ── */}
         <div className="relative z-10 w-full flex-1 min-h-0 flex flex-col items-center justify-center py-1">
           {/* Seductive Warm Backlight */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,170,120,0.4)_0%,_rgba(180,30,48,0.4)_45%,_transparent_75%)] rounded-full blur-2xl scale-125 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,170,120,0.35)_0%,_rgba(180,30,48,0.3)_45%,_transparent_75%)] rounded-full blur-2xl scale-125 pointer-events-none" />
 
           {/* Expanded Big Steak Visual */}
           <div className="relative w-full h-full max-h-[64vh] sm:max-h-[70vh] aspect-[4/3] flex items-center justify-center">
@@ -273,11 +272,11 @@ export function UnlimitedSteakSection() {
           ═══════════════════════════════════════════════════════════════════ */}
       <section
         id="offer-details"
-        className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 bg-[#38060D]"
+        className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 bg-transparent"
       >
         {/* Ambient Backlight */}
-        <div className="absolute top-1/4 right-0 w-[550px] h-[550px] bg-[radial-gradient(circle,_rgba(223,159,126,0.1)_0%,_transparent_70%)] pointer-events-none" />
-        <div className="absolute bottom-10 left-0 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(110,15,26,0.25)_0%,_transparent_70%)] pointer-events-none" />
+        <div className="absolute top-1/4 right-0 w-[550px] h-[550px] bg-[radial-gradient(circle,_rgba(223,159,126,0.08)_0%,_transparent_70%)] pointer-events-none" />
+        <div className="absolute bottom-10 left-0 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(110,15,26,0.18)_0%,_transparent_70%)] pointer-events-none" />
 
         {/* ── 1. THE MEAT OPTIONS / CUTS (BEFORE CONCEPT NOTE) ─────────── */}
         <div className="mb-20">
@@ -300,7 +299,7 @@ export function UnlimitedSteakSection() {
                 className="relative rounded-3xl border border-white/15 bg-black/45 p-6 sm:p-8 flex flex-col justify-between hover:border-[#DF9F7E]/60 transition-all duration-500 group shadow-2xl text-center"
               >
                 <div className="relative aspect-[4/3] w-full my-2 flex items-center justify-center">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(223,159,126,0.2)_0%,_transparent_70%)] rounded-full blur-lg pointer-events-none" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(223,159,126,0.15)_0%,_transparent_70%)] rounded-full blur-lg pointer-events-none" />
                   <div className="relative w-full h-full drop-shadow-[0_15px_25px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-500">
                     <Image
                       src={cut.image}
