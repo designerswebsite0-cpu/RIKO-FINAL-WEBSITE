@@ -1,14 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, UtensilsCrossed } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 
 export function HeroSection() {
-  const [showOrderModal, setShowOrderModal] = useState(false);
-
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden grain">
       <div className="absolute inset-0">
@@ -61,13 +58,6 @@ export function HeroSection() {
             >
               Reserve Table
             </Link>
-
-            <button
-              onClick={() => setShowOrderModal(true)}
-              className="px-6 py-3 border border-[#DF9F7E]/60 bg-black/30 backdrop-blur-md text-[#DF9F7E] text-[10px] uppercase tracking-[0.3em] hover:bg-[#DF9F7E] hover:text-white transition-all duration-500 cursor-pointer rounded-full font-medium"
-            >
-              Order Online
-            </button>
           </div>
         </div>
 
@@ -78,83 +68,6 @@ export function HeroSection() {
           </span>
         </div>
       </div>
-
-      {showOrderModal && (
-        <div className="fixed inset-0 z-55 flex items-center justify-center p-4">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"
-            onClick={() => setShowOrderModal(false)}
-          />
-
-          {/* Modal Content */}
-          <div className="relative bg-[#1A0508] border border-[#DF9F7E]/30 text-white p-8 rounded-lg max-w-md w-full z-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-in fade-in-0 zoom-in-95 duration-200">
-            {/* Close Button */}
-            <button
-              onClick={() => setShowOrderModal(false)}
-              className="absolute right-4 top-4 rounded-sm opacity-70 cursor-pointer transition-opacity hover:opacity-100 focus:outline-none text-white p-1"
-              aria-label="Close"
-            >
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-
-            <div className="text-center mb-6">
-              <h2 className="font-serif text-2xl text-white tracking-wide">Order RIKO Online</h2>
-              <p className="text-[#DF9F7E] text-[10px] tracking-wider uppercase mt-2 font-semibold">
-                Select your preferred delivery platform
-              </p>
-            </div>
-
-            <div className="grid gap-4 mt-2">
-              <a
-                href="https://swiggy.onelink.me/BVRZ?af_dp=swiggydiners%3A%2F%2Fdetails%2F1259452%3Fsource%3Dsharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-5 border border-white/10 hover:border-[#DF9F7E]/50 hover:bg-[#3E0E16]/30 transition-all duration-500 group rounded"
-              >
-                <div>
-                  <div className="font-serif text-lg text-white group-hover:text-[#DF9F7E] transition-colors">
-                    Swiggy
-                  </div>
-                  <div className="text-[10px] text-[#DF9F7E]/70 tracking-widest uppercase mt-1">
-                    Delivery & Diners
-                  </div>
-                </div>
-                <span className="text-[#DF9F7E] text-[10px] tracking-widest uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Order Now →
-                </span>
-              </a>
-
-              <a
-                href="https://zomato.onelink.me/xqzv/hp4macoq"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-5 border border-white/10 hover:border-[#DF9F7E]/50 hover:bg-[#3E0E16]/30 transition-all duration-500 group rounded"
-              >
-                <div>
-                  <div className="font-serif text-lg text-white group-hover:text-[#DF9F7E] transition-colors">
-                    Zomato
-                  </div>
-                  <div className="text-[10px] text-[#DF9F7E]/70 tracking-widest uppercase mt-1">
-                    Delivery & Dining
-                  </div>
-                </div>
-                <span className="text-[#DF9F7E] text-[10px] tracking-widest uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Order Now →
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

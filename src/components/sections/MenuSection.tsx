@@ -29,6 +29,7 @@ export function MenuSection() {
   const [activeCategory, setActiveCategory] = useState<MenuItem["category"]>(categoryOrder[0]);
   const [activeCard, setActiveCard] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [showOrderModal, setShowOrderModal] = useState(false);
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -119,8 +120,28 @@ export function MenuSection() {
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 flex-1 flex flex-col justify-between my-auto">
         
+        {/* Top Header & Order Online CTA */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-5xl mx-auto w-full mb-3 pt-2">
+          <div className="text-center sm:text-left">
+            <span className="text-[10px] uppercase tracking-[0.35em] text-[#DF9F7E] font-semibold block mb-0.5">
+              ★ Fire-Led Kitchen
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-white tracking-wide">
+              Culinary Menu
+            </h2>
+          </div>
+
+          <button
+            onClick={() => setShowOrderModal(true)}
+            className="px-5 py-2 rounded-full border border-[#DF9F7E]/70 bg-[#DF9F7E]/15 text-[#DF9F7E] hover:bg-[#DF9F7E] hover:text-[#250408] text-[10px] uppercase tracking-[0.25em] font-bold transition-all duration-300 shadow-[0_4px_20px_rgba(223,159,126,0.2)] hover:scale-105 cursor-pointer inline-flex items-center gap-2"
+          >
+            <span>🛵</span>
+            <span>Order Online</span>
+          </button>
+        </div>
+
         {/* Category Sections Bar — Horizontally scrollable on mobile */}
-        <div className="no-scrollbar mx-auto flex w-full max-w-4xl overflow-x-auto flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-2 py-2 px-2 mt-4 lg:mt-6 mb-4">
+        <div className="no-scrollbar mx-auto flex w-full max-w-4xl overflow-x-auto flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-2 py-2 px-2 mb-4">
           {categories.map((category) => (
             <button
               key={category}
@@ -292,6 +313,84 @@ export function MenuSection() {
         </div>
 
       </div>
+
+      {/* Order Online Modal (Swiggy / Zomato) */}
+      {showOrderModal && (
+        <div className="fixed inset-0 z-55 flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"
+            onClick={() => setShowOrderModal(false)}
+          />
+
+          {/* Modal Content */}
+          <div className="relative bg-[#1A0508] border border-[#DF9F7E]/30 text-white p-8 rounded-2xl max-w-md w-full z-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-in fade-in-0 zoom-in-95 duration-200">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowOrderModal(false)}
+              className="absolute right-4 top-4 rounded-full opacity-70 cursor-pointer transition-opacity hover:opacity-100 focus:outline-none text-white p-1 hover:bg-white/10"
+              aria-label="Close"
+            >
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <div className="text-center mb-6">
+              <h2 className="font-serif text-2xl text-white tracking-wide">Order RIKO Online</h2>
+              <p className="text-[#DF9F7E] text-[10px] tracking-wider uppercase mt-2 font-semibold">
+                Select your preferred delivery platform
+              </p>
+            </div>
+
+            <div className="grid gap-4 mt-2">
+              <a
+                href="https://swiggy.onelink.me/BVRZ?af_dp=swiggydiners%3A%2F%2Fdetails%2F1259452%3Fsource%3Dsharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-5 border border-white/10 hover:border-[#DF9F7E]/50 hover:bg-[#3E0E16]/30 transition-all duration-500 group rounded-xl"
+              >
+                <div>
+                  <div className="font-serif text-lg text-white group-hover:text-[#DF9F7E] transition-colors">
+                    Swiggy
+                  </div>
+                  <div className="text-[10px] text-[#DF9F7E]/70 tracking-widest uppercase mt-1">
+                    Delivery & Diners
+                  </div>
+                </div>
+                <span className="text-[#DF9F7E] text-[10px] tracking-widest uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Order Now →
+                </span>
+              </a>
+
+              <a
+                href="https://zomato.onelink.me/xqzv/hp4macoq"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-5 border border-white/10 hover:border-[#DF9F7E]/50 hover:bg-[#3E0E16]/30 transition-all duration-500 group rounded-xl"
+              >
+                <div>
+                  <div className="font-serif text-lg text-white group-hover:text-[#DF9F7E] transition-colors">
+                    Zomato
+                  </div>
+                  <div className="text-[10px] text-[#DF9F7E]/70 tracking-widest uppercase mt-1">
+                    Delivery & Dining
+                  </div>
+                </div>
+                <span className="text-[#DF9F7E] text-[10px] tracking-widest uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Order Now →
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
