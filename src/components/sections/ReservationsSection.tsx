@@ -100,8 +100,13 @@ function SelectField({
   );
 }
 
+import { useSearchParams } from "next/navigation";
+
 /* ─── Main component ──────────────────────────────────────── */
 export function ReservationsSection() {
+  const searchParams = useSearchParams();
+  const isSteakExperience = searchParams.get("experience") === "unlimited-steaks";
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -253,15 +258,26 @@ export function ReservationsSection() {
                 {/* Form header */}
                 <div className="flex items-center justify-between border-b border-[#9E2336]/30 pb-3.5">
                   <div>
-                    <h2 className="font-serif text-2xl text-white">Book Online</h2>
+                    <h2 className="font-serif text-2xl text-white">
+                      {isSteakExperience ? "Unlimited Steak Lunch" : "Book Online"}
+                    </h2>
                     <p className="text-[10px] tracking-[0.25em] uppercase text-white/50 mt-0.5">
-                      Instant Request · Confirmation in 24h
+                      {isSteakExperience
+                        ? "Mon–Fri · 12:30 PM – 4:00 PM · UB City"
+                        : "Instant Request · Confirmation in 24h"}
                     </p>
                   </div>
                   <span className="text-[10px] text-[#DF9F7E] font-semibold uppercase tracking-widest border border-[#DF9F7E]/40 bg-[#3E0E16]/50 px-2.5 py-1 rounded-md">
-                    UB City
+                    {isSteakExperience ? "Steak Lunch Offer" : "UB City"}
                   </span>
                 </div>
+
+                {isSteakExperience && (
+                  <div className="p-3 rounded-xl border border-[#DF9F7E]/40 bg-[#DF9F7E]/10 text-xs text-[#DF9F7E] flex items-center justify-between">
+                    <span>🥩 Experience: Unlimited Chicken, Lamb &amp; Buff Steaks + Fries</span>
+                    <span className="font-semibold text-[10px] uppercase tracking-wider">12:30 – 4:00 PM</span>
+                  </div>
+                )}
 
                 {/* Error */}
                 {error && (
@@ -315,10 +331,10 @@ export function ReservationsSection() {
                       <input
                         type="time"
                         name="time"
-                        min="18:00"
-                        max="23:30"
+                        min={isSteakExperience ? "12:30" : "18:00"}
+                        max={isSteakExperience ? "16:00" : "23:30"}
                         required
-                        defaultValue="19:00"
+                        defaultValue={isSteakExperience ? "13:00" : "19:00"}
                         className={`${inputBase} pl-10`}
                       />
                     </div>
@@ -334,7 +350,8 @@ export function ReservationsSection() {
                   <textarea
                     name="specialRequest"
                     rows={1}
-                    placeholder="Allergies, occasion, seating preference…"
+                    defaultValue={isSteakExperience ? "Unlimited Steak Lunch Experience (Chicken / Lamb / Buff selection)" : ""}
+                    placeholder="Meat preference, allergies, occasion, seating preference…"
                     className={`${inputBase} resize-none h-11 py-2.5`}
                   />
                 </div>
@@ -350,6 +367,8 @@ export function ReservationsSection() {
                       <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
                       Requesting…
                     </>
+                  ) : isSteakExperience ? (
+                    "Reserve Unlimited Steak Lunch"
                   ) : (
                     "Request Reservation"
                   )}

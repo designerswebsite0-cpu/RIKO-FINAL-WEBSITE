@@ -42,6 +42,7 @@ export function Footer() {
               {[
                 { label: "Home", to: "/" },
                 { label: "Menu", to: "/menu" },
+                { label: "Unlimited Steaks", to: "/unlimited-steaks" },
                 { label: "Experience", to: "/experience" },
                 { label: "Featured", to: "/featured" },
                 { label: "Social Media", to: "/social" },

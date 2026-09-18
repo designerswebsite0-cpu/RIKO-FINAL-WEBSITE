@@ -9,6 +9,7 @@ import logo from "@/assets/riko-logo.png";
 const links = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menu" },
+  { to: "/unlimited-steaks", label: "Unlimited Steaks" },
   { to: "/experience", label: "Experience" },
   { to: "/featured", label: "Featured" },
   { to: "/social", label: "Social Media" },
