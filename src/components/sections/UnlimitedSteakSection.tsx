@@ -32,11 +32,6 @@ interface ReelItem {
 
 const ROTATING_CUTS = [
   {
-    id: "main",
-    name: "Chicken, Lamb & Buff Steaks",
-    image: "/main%20steak%20image.png",
-  },
-  {
     id: "chicken",
     name: "Chicken Steak",
     image: "/chicken.png",
@@ -293,7 +288,7 @@ export function UnlimitedSteakSection() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-            {ROTATING_CUTS.filter((c) => c.id !== "main").map((cut) => (
+            {ROTATING_CUTS.map((cut) => (
               <div
                 key={cut.name}
                 className="relative rounded-3xl border border-white/15 bg-black/45 p-6 sm:p-8 flex flex-col justify-between hover:border-[#DF9F7E]/60 transition-all duration-500 group shadow-2xl text-center"

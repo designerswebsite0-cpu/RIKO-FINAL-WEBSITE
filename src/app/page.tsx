@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { StorySection } from "@/components/sections/StorySection";
-import { UnlimitedSteakSection } from "@/components/sections/UnlimitedSteakSection";
 import { ScrollReelTestimonials } from "@/components/ui/scroll-reel-testimonials";
 
 export const metadata: Metadata = {
@@ -74,7 +73,6 @@ export default function HomePage() {
     <SiteShell>
       <HeroSection />
       <StorySection />
-      <UnlimitedSteakSection />
       <GoogleReviews />
     </SiteShell>
   );
