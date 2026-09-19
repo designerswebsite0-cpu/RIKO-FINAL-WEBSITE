@@ -38,7 +38,7 @@ export function HeroSection() {
           {/* Action CTAs */}
           <div className="reveal flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8">
             <Link
-              href="#unlimited-steaks"
+              href="/unlimited-steaks"
               className="px-6 py-3 bg-[#DF9F7E] text-[#250408] text-[10px] uppercase tracking-[0.3em] hover:bg-white hover:text-[#3E0E16] hover:scale-105 transition-all duration-300 font-bold rounded-full shadow-[0_10px_25px_rgba(223,159,126,0.4)] inline-flex items-center gap-2"
             >
               <Sparkles size={13} />
