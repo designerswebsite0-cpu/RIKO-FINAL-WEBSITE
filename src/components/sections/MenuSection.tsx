@@ -24,10 +24,46 @@ function sortMenu(items: MenuItem[]) {
   });
 }
 
+type MenuGroup = { key: string; name: string; items: MenuItem[] };
+
+const variantOrder = ["Veg", "Tofu", "Chicken", "Shrimp", "Seafood", "Buff", "Lamb"];
+
+function menuGroupFor(item: MenuItem) {
+  const parenthetical = item.name.match(/^(.*)\s+\((Chicken|Seafood|Tofu|Veg|Shrimp|Buff|Lamb)\)$/i);
+  if (parenthetical) return { name: parenthetical[1].trim(), option: parenthetical[2] };
+
+  const lomo = item.name.match(/^Lomo Saltado(?: de (Cordero))?$/i);
+  if (lomo) return { name: "Lomo Saltado", option: lomo[1] ? "Lamb" : "Veg" };
+
+  return { name: item.name, option: "" };
+}
+
+function groupMenuItems(items: MenuItem[]): MenuGroup[] {
+  const groups = new Map<string, MenuGroup>();
+  for (const item of items) {
+    const { name } = menuGroupFor(item);
+    const key = `${item.category}:${name.toLocaleLowerCase()}`;
+    const group = groups.get(key);
+    if (group) group.items.push(item);
+    else groups.set(key, { key, name, items: [item] });
+  }
+
+  return Array.from(groups.values()).map((group) => ({
+    ...group,
+    items: [...group.items].sort((a, b) => {
+      const optionA = menuGroupFor(a).option;
+      const optionB = menuGroupFor(b).option;
+      const orderDelta = variantOrder.indexOf(optionA) - variantOrder.indexOf(optionB);
+      return orderDelta || (a.sortOrder || Number(a.id) || 0) - (b.sortOrder || Number(b.id) || 0);
+    }),
+  }));
+}
+
 export function MenuSection() {
   const [items, setItems] = useState<MenuItem[]>(menuSeedItems);
   const [activeCategory, setActiveCategory] = useState<MenuItem["category"]>(categoryOrder[0]);
   const [activeCard, setActiveCard] = useState(0);
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [showOrderModal, setShowOrderModal] = useState(false);
   const carouselRef = useRef<HTMLDivElement | null>(null);
@@ -64,6 +100,12 @@ export function MenuSection() {
     () => sortMenu(items.filter((item) => item.category === activeCategory)),
     [activeCategory, items],
   );
+  const activeGroups = useMemo(() => groupMenuItems(activeItems), [activeItems]);
+
+  function selectedItem(group: MenuGroup) {
+    const selectedId = selectedVariants[group.key];
+    return group.items.find((item) => item.id === selectedId) ?? group.items[0];
+  }
 
   useEffect(() => {
     setActiveCard(0);
@@ -105,7 +147,7 @@ export function MenuSection() {
   }
 
   function moveCard(direction: -1 | 1) {
-    const nextIndex = Math.min(Math.max(activeCard + direction, 0), activeItems.length - 1);
+    const nextIndex = Math.min(Math.max(activeCard + direction, 0), activeGroups.length - 1);
     scrollToCard(nextIndex);
     setActiveCard(nextIndex);
   }
@@ -167,7 +209,7 @@ export function MenuSection() {
 
           {/* Pagination Dots */}
           <div className="flex items-center gap-1.5">
-            {activeItems.map((_, idx) => (
+            {activeGroups.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => {
@@ -203,7 +245,7 @@ export function MenuSection() {
           <button
             type="button"
             onClick={() => moveCard(1)}
-            disabled={activeCard >= activeItems.length - 1}
+            disabled={activeCard >= activeGroups.length - 1}
             className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#180306]/90 border border-[#DF9F7E]/50 text-[#DF9F7E] backdrop-blur-md items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-[#DF9F7E] hover:text-black disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer"
             aria-label="Next Dish"
           >
@@ -220,9 +262,11 @@ export function MenuSection() {
               onScroll={() => requestAnimationFrame(updateActiveCard)}
               className="no-scrollbar flex cursor-grab snap-x snap-mandatory gap-4 sm:gap-5 overflow-x-auto scroll-smooth py-1 px-4 sm:px-8 lg:px-12 active:cursor-grabbing"
             >
-              {activeItems.map((item, index) => (
+              {activeGroups.map((group, index) => {
+                const item = selectedItem(group);
+                return (
                 <article
-                  key={item.id || item.slug || item.name}
+                  key={group.key}
                   data-menu-card
                   onClick={() => {
                     setActiveCard(index);
@@ -259,8 +303,37 @@ export function MenuSection() {
                       
                       {/* Title */}
                       <h3 className="font-serif text-base sm:text-lg text-white font-medium leading-snug mb-1 line-clamp-1">
-                        {item.name}
+                        {group.name}
                       </h3>
+
+                      {group.items.length > 1 && (
+                        <div
+                          className="mb-2 flex flex-wrap gap-1.5"
+                          role="group"
+                          aria-label={`${group.name} options`}
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          {group.items.map((variant) => {
+                            const option = menuGroupFor(variant).option;
+                            const isSelected = item.id === variant.id;
+                            return (
+                              <button
+                                key={variant.id}
+                                type="button"
+                                aria-pressed={isSelected}
+                                onClick={() => setSelectedVariants((current) => ({ ...current, [group.key]: variant.id }))}
+                                className={`rounded-full border px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] transition-colors ${
+                                  isSelected
+                                    ? "border-[#DF9F7E] bg-[#DF9F7E] font-bold text-[#220408]"
+                                    : "border-[#DF9F7E]/30 bg-[#160205]/70 text-white/70 hover:border-[#DF9F7E]/70 hover:text-[#DF9F7E]"
+                                }`}
+                              >
+                                {option}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
 
                       {/* Description */}
                       <p className="line-clamp-2 text-[11px] sm:text-xs text-white/75 font-light leading-relaxed mb-2">
@@ -281,7 +354,8 @@ export function MenuSection() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -289,7 +363,7 @@ export function MenuSection() {
         {/* Bottom Controls Bar */}
         <div className="flex items-center justify-between gap-4 pt-2 max-w-5xl mx-auto w-full border-t border-white/10">
           <div className="text-[10px] uppercase tracking-[0.3em] text-white/60 font-medium">
-            Dish <span className="text-[#DF9F7E] font-bold">{activeCard + 1}</span> of <span className="text-white font-bold">{activeItems.length}</span>
+            Dish <span className="text-[#DF9F7E] font-bold">{activeCard + 1}</span> of <span className="text-white font-bold">{activeGroups.length}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -304,7 +378,7 @@ export function MenuSection() {
             <button
               type="button"
               onClick={() => moveCard(1)}
-              disabled={activeCard >= activeItems.length - 1}
+              disabled={activeCard >= activeGroups.length - 1}
               className="px-3.5 py-1.5 border border-white/20 rounded-full text-[9px] uppercase tracking-[0.25em] text-white hover:border-[#DF9F7E] hover:text-[#DF9F7E] transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
               Next →

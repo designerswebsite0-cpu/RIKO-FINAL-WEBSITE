@@ -14,6 +14,30 @@ const menuCollection = "menu_items";
 const reservationCollection = "reservations";
 const logCollection = "reservation_logs";
 
+const unavailablePublicMenuNames = new Set([
+  "Papa Cremosas",
+  "Empanada Criolla",
+  "Ceviche de Sandia",
+  "Ceviche Estrella",
+  "Ceviche Fresca",
+  "Tartare Andino",
+  "Tostada Tropical",
+  "Ceviche Clasico",
+  "Ceviche Clsico",
+  "Ceviche de Mango y Maracuya",
+  "Ceviche Mixto Rojo",
+  "Causa de Pollo y Huevo",
+  "Causa de Atun",
+  "Causa de Atn",
+  "Calamar Crocante",
+  "Tamal de Yaca",
+  "Arroz bomba (Seafood)",
+].map((name) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()));
+
+function normalizePublicMenuName(name: string) {
+  return name.replace(/\uFFFD/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 const asString = (value: unknown, fallback = "") => typeof value === "string" ? value : value == null ? fallback : String(value);
 const asNumber = (value: unknown, fallback = 0) => typeof value === "number" ? value : Number(value) || fallback;
 const asBoolean = (value: unknown, fallback = false) => typeof value === "boolean" ? value : value == null ? fallback : value === 1 || value === "1" || value === "true";
@@ -119,7 +143,11 @@ export async function listMenu(filters: MenuFilters = {}) {
 
 export async function listPublicMenu() {
   const all = await listMenu({ perPage: 100 });
-  return all.items.filter((item) => item.status === "Published" && item.available)
+  return all.items.filter((item) =>
+    item.status === "Published" &&
+    item.available &&
+    !unavailablePublicMenuNames.has(normalizePublicMenuName(item.name))
+  )
     .sort((a, b) => (a.sortOrder || Number(a.id) || 0) - (b.sortOrder || Number(b.id) || 0));
 }
 
