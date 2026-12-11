@@ -765,21 +765,6 @@
       "created_at": "1970-01-01T00:00:00.000Z",
       "updated_at": "1970-01-01T00:00:00.000Z"
     },
-    "67": {
-      "id": 67,
-      "name": "Dulce Oscuro",
-      "slug": "dulce-oscuro",
-      "description": "Decadent chocolate cake layered with dulce de leche, biscuit crumbs, caramelised makhana, rice crisps, and finished with mini meringues swirls",
-      "price": 729,
-      "category": "Desserts",
-      "image_url": "/menu-assets/dulce_oscuro.png",
-      "image_public_id": "menu-assets/dulce_oscuro",
-      "status": "Published",
-      "available": true,
-      "sort_order": 67,
-      "created_at": "1970-01-01T00:00:00.000Z",
-      "updated_at": "1970-01-01T00:00:00.000Z"
-    },
     "68": {
       "id": 68,
       "name": "Pina Fuego",

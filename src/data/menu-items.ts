@@ -767,21 +767,6 @@ export const menuSeedItems = [
     "updatedAt": "1970-01-01T00:00:00.000Z"
   },
   {
-    "id": "67",
-    "name": "Dulce Oscuro",
-    "slug": "dulce-oscuro",
-    "description": "Decadent chocolate cake layered with dulce de leche, biscuit crumbs, caramelised makhana, rice crisps, and finished with mini meringues swirls",
-    "price": 729,
-    "category": "Desserts",
-    "imageUrl": "/menu-assets/dulce_oscuro.png",
-    "imagePublicId": "menu-assets/dulce_oscuro",
-    "status": "Published",
-    "available": true,
-    "sortOrder": 67,
-    "createdAt": "1970-01-01T00:00:00.000Z",
-    "updatedAt": "1970-01-01T00:00:00.000Z"
-  },
-  {
     "id": "68",
     "name": "Pina Fuego",
     "slug": "pina-fuego",

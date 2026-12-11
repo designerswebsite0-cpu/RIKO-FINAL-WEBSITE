@@ -31,6 +31,7 @@ const unavailablePublicMenuNames = new Set([
   "Causa de Atn",
   "Calamar Crocante",
   "Tamal de Yaca",
+  "Dulce Oscuro",
   "Arroz bomba (Seafood)",
 ].map((name) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()));
 

@@ -89,8 +89,34 @@ export class ApiClient {
     });
   }
 
-  static async getAdminMenu(): Promise<{ success: boolean; items: MenuItem[] }> {
-    return this.request<{ success: boolean; items: MenuItem[] }>("/api/admin/menu", { cache: "no-store" });
+  static async getAdminMenu(): Promise<{
+    success: boolean;
+    items: MenuItem[];
+    totalPages?: number;
+    error?: string;
+    status?: number;
+  }> {
+    type AdminMenuPage = {
+      success: boolean;
+      items: MenuItem[];
+      totalPages?: number;
+      error?: string;
+      status?: number;
+    };
+
+    const perPage = 100;
+    const firstPage = await this.request<AdminMenuPage>(`/api/admin/menu?page=1&perPage=${perPage}`, { cache: "no-store" });
+    if (!firstPage.success || !firstPage.totalPages || firstPage.totalPages <= 1) return firstPage;
+
+    const remainingPages = await Promise.all(
+      Array.from({ length: firstPage.totalPages - 1 }, (_, index) =>
+        this.request<AdminMenuPage>(`/api/admin/menu?page=${index + 2}&perPage=${perPage}`, { cache: "no-store" }),
+      ),
+    );
+    const failedPage = remainingPages.find((page) => !page.success);
+    if (failedPage) throw new Error(failedPage.error || "Unable to load all menu items.");
+
+    return { ...firstPage, items: [firstPage, ...remainingPages].flatMap((page) => page.items) };
   }
 
   static async createMenuItem(data: Partial<MenuItem>): Promise<any> {
