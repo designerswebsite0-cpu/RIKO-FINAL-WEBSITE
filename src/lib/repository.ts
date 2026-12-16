@@ -5,6 +5,7 @@ import {
   MenuItem, MenuStatus, PaginatedResult, Reservation, ReservationLog, ReservationStatus, Reel,
 } from "@/types/domain";
 import { DEFAULT_RESERVATION_PHONE } from "@/types/domain";
+import { repairMenuText } from "@/lib/menu-text";
 
 type MenuInput = Omit<MenuItem, "id" | "slug" | "createdAt" | "updatedAt">;
 type ReservationInput = Pick<Reservation, "name" | "email" | "phone" | "guests" | "date" | "time" | "specialRequest">;
@@ -50,9 +51,9 @@ const now = () => new Date().toISOString();
 function menuFromDocument(id: string, raw: Record<string, unknown>): MenuItem {
   return {
     id: asString(raw.id, id),
-    name: asString(raw.name),
+    name: repairMenuText(asString(raw.name)),
     slug: asString(raw.slug),
-    description: asString(raw.description),
+    description: repairMenuText(asString(raw.description)),
     price: asNumber(raw.price),
     category: asString(raw.category, "Mains") as MenuItem["category"],
     imageUrl: asString(raw.image_url ?? raw.imageUrl),

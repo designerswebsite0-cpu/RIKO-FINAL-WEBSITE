@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { MenuItem } from "@/types/domain";
 import { menuSeedItems } from "@/data/menu-items";
 import { ApiClient } from "@/lib/api-client";
+import { menuPhoto } from "@/lib/menu-photos";
 
 const categoryOrder: MenuItem["category"][] = [
   "For One",
@@ -264,6 +265,7 @@ export function MenuSection() {
             >
               {activeGroups.map((group, index) => {
                 const item = selectedItem(group);
+                const photo = menuPhoto(item);
                 return (
                 <article
                   key={group.key}
@@ -278,14 +280,16 @@ export function MenuSection() {
                       : "bg-[#1E0408]/80 border-[#9E2336]/35 hover:border-[#DF9F7E]/50 hover:bg-[#2A060C]/90 opacity-90"
                   }`}
                 >
-                  {/* Landscape image frame; bundled artwork is cropped to remove its baked-in captions. */}
+                  {/* Landscape frame for menu photography. */}
                   <div className="relative aspect-[3/2] lg:max-h-[45vh] w-full bg-[#421214] overflow-hidden rounded-xl shadow-md border border-white/10 mx-auto">
                     <img
-                      src={item.imageUrl || "/menu-assets/bomba_de_choclo.png"}
+                      src={photo || "/menu-assets/bomba_de_choclo.png"}
                       alt={item.name}
                       className="h-full w-full object-contain transition-transform duration-700 hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                    {!photo.startsWith("/menu-photos/") && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                    )}
 
                     {/* Floating Price Pill */}
                     <span className="absolute top-2.5 right-2.5 bg-[#160205]/90 backdrop-blur-md text-[#DF9F7E] font-bold text-xs px-2.5 py-1 rounded-full border border-[#DF9F7E]/40 shadow-lg">

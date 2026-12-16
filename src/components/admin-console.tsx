@@ -7,6 +7,7 @@ import type { MenuItem, MenuStatus, Reservation, ReservationStatus, Reel } from 
 import { DEFAULT_RESERVATION_PHONE } from "@/types/domain";
 import logo from "@/assets/riko-logo.png";
 import { ApiClient } from "@/lib/api-client";
+import { menuPhoto } from "@/lib/menu-photos";
 
 type View = "reservations" | "menu" | "reels" | "settings";
 type DashboardItem = Reservation | MenuItem | Reel;
@@ -672,9 +673,9 @@ function MenuItemEditor({
       <button onClick={onToggle} className="grid w-full gap-4 text-left md:grid-cols-[72px_1.5fr_0.8fr_0.5fr_0.7fr_auto] md:items-center cursor-pointer">
         <div className="h-16 w-16 overflow-hidden rounded-lg border border-border bg-background">
           <img
-            src={item.imageUrl || "/menu-assets/bomba_de_choclo.png"}
+            src={menuPhoto(item) || "/menu-assets/bomba_de_choclo.png"}
             alt={item.name}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         </div>
         <div>
