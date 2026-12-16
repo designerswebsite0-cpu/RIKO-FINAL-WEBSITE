@@ -278,22 +278,15 @@ export function MenuSection() {
                       : "bg-[#1E0408]/80 border-[#9E2336]/35 hover:border-[#DF9F7E]/50 hover:bg-[#2A060C]/90 opacity-90"
                   }`}
                 >
-                  {/* Dish Image Display Box — Explicit 4:5 Aspect Ratio, capped only on desktop */}
-                  <div className="relative aspect-[4/5] lg:max-h-[45vh] w-full bg-black/60 overflow-hidden rounded-xl shadow-md border border-white/10 mx-auto">
+                  {/* Landscape image frame; bundled artwork is cropped to remove its baked-in captions. */}
+                  <div className="relative aspect-[3/2] lg:max-h-[45vh] w-full bg-[#421214] overflow-hidden rounded-xl shadow-md border border-white/10 mx-auto">
                     <img
                       src={item.imageUrl || "/menu-assets/bomba_de_choclo.png"}
                       alt={item.name}
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                      className="h-full w-full object-contain transition-transform duration-700 hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
-                    {item.imageUrl.startsWith("/menu-assets/") && (
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-[#421214]"
-                      />
-                    )}
-                    
                     {/* Floating Price Pill */}
                     <span className="absolute top-2.5 right-2.5 bg-[#160205]/90 backdrop-blur-md text-[#DF9F7E] font-bold text-xs px-2.5 py-1 rounded-full border border-[#DF9F7E]/40 shadow-lg">
                       {item.price}
