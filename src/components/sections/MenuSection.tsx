@@ -286,6 +286,13 @@ export function MenuSection() {
                       className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+
+                    {item.imageUrl.startsWith("/menu-assets/") && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-[#421214]"
+                      />
+                    )}
                     
                     {/* Floating Price Pill */}
                     <span className="absolute top-2.5 right-2.5 bg-[#160205]/90 backdrop-blur-md text-[#DF9F7E] font-bold text-xs px-2.5 py-1 rounded-full border border-[#DF9F7E]/40 shadow-lg">

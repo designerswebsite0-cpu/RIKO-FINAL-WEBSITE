@@ -4,6 +4,7 @@ import { getFirebaseDb } from "@/lib/firebase";
 import {
   MenuItem, MenuStatus, PaginatedResult, Reservation, ReservationLog, ReservationStatus, Reel,
 } from "@/types/domain";
+import { DEFAULT_RESERVATION_PHONE } from "@/types/domain";
 
 type MenuInput = Omit<MenuItem, "id" | "slug" | "createdAt" | "updatedAt">;
 type ReservationInput = Pick<Reservation, "name" | "email" | "phone" | "guests" | "date" | "time" | "specialRequest">;
@@ -13,6 +14,7 @@ type ReservationFilters = { search?: string; status?: string; dateFilter?: strin
 const menuCollection = "menu_items";
 const reservationCollection = "reservations";
 const logCollection = "reservation_logs";
+const siteSettingsCollection = "site_settings";
 
 const unavailablePublicMenuNames = new Set([
   "Papa Cremosas",
@@ -150,6 +152,19 @@ export async function listPublicMenu() {
     !unavailablePublicMenuNames.has(normalizePublicMenuName(item.name))
   )
     .sort((a, b) => (a.sortOrder || Number(a.id) || 0) - (b.sortOrder || Number(b.id) || 0));
+}
+
+export async function getReservationPhone() {
+  const snapshot = await getFirebaseDb().collection(siteSettingsCollection).doc("reservation_phone").get();
+  return asString(snapshot.data()?.value, DEFAULT_RESERVATION_PHONE);
+}
+
+export async function updateReservationPhone(phone: string) {
+  await getFirebaseDb().collection(siteSettingsCollection).doc("reservation_phone").set({
+    value: phone,
+    updated_at: now(),
+  }, { merge: true });
+  return phone;
 }
 
 export async function getMenuItem(id: string) {

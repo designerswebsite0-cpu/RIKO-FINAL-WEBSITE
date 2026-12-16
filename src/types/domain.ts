@@ -3,6 +3,7 @@ export const MENU_CATEGORIES = [
 ] as const;
 export const MENU_STATUSES = ["Published", "Draft", "Archived"] as const;
 export const RESERVATION_STATUSES = ["New", "Confirmed", "Pending", "Completed", "Cancelled"] as const;
+export const DEFAULT_RESERVATION_PHONE = "+91 99725 40238";
 
 export type MenuCategory = (typeof MENU_CATEGORIES)[number];
 export type MenuStatus = (typeof MENU_STATUSES)[number];

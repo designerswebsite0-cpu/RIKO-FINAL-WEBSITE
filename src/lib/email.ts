@@ -32,6 +32,7 @@ interface ReservationEmailData {
   time: string;
   guests: number;
   specialRequest?: string;
+  reservationPhone?: string;
 }
 
 /* ─── Shared brand tokens ──────────────────────────────────── */
@@ -44,6 +45,8 @@ const brand = {
 
 /* ─── Customer confirmation email ──────────────────────────── */
 function buildCustomerHtml(data: ReservationEmailData): string {
+  const reservationPhone = data.reservationPhone || "+91 99725 40238";
+  const reservationPhoneLink = reservationPhone.replace(/[^\d+]/g, "");
   const formattedDate = new Date(data.date + "T00:00:00").toLocaleDateString(
     "en-IN",
     { weekday: "long", year: "numeric", month: "long", day: "numeric" }
@@ -109,7 +112,7 @@ function buildCustomerHtml(data: ReservationEmailData): string {
 
               <p style="margin:0 0 32px;font-size:13px;color:#ffffff55;line-height:1.7;font-family:Arial,sans-serif;">
                 Need to make changes or have a question? Call us directly at
-                <a href="tel:+919972540238" style="color:${brand.gold};text-decoration:none;font-weight:600;">+91 99725 40238</a>
+                <a href="tel:${reservationPhoneLink}" style="color:${brand.gold};text-decoration:none;font-weight:600;">${reservationPhone}</a>
                 &mdash; we're here Tue&ndash;Sun, 6:30&nbsp;PM onwards.
               </p>
 
@@ -117,7 +120,7 @@ function buildCustomerHtml(data: ReservationEmailData): string {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center">
-                    <a href="tel:+919972540238"
+                    <a href="tel:${reservationPhoneLink}"
                        style="display:inline-block;padding:14px 36px;background:${brand.maroon};color:#fff;text-decoration:none;border-radius:8px;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:700;">
                       📞 &nbsp; Call Us
                     </a>

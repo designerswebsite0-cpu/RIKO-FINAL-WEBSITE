@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import tableAlcove from "@/assets/table-alcove.jpg";
 import { Phone, Calendar, Clock, Users, ChevronDown } from "lucide-react";
 import { ApiClient } from "@/lib/api-client";
+import { DEFAULT_RESERVATION_PHONE } from "@/types/domain";
 
 /* ─── Time slots ──────────────────────────────────────────── */
 const TIME_SLOTS = [
@@ -107,10 +108,24 @@ export function ReservationsSection() {
   const searchParams = useSearchParams();
   const isSteakExperience = searchParams.get("experience") === "unlimited-steaks";
 
+  const [reservationPhone, setReservationPhone] = useState(DEFAULT_RESERVATION_PHONE);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const reservationPhoneLink = reservationPhone.replace(/[^\d+]/g, "");
+
+  useEffect(() => {
+    let active = true;
+    ApiClient.getPublicSiteSettings()
+      .then((settings) => {
+        if (active && settings.success && settings.reservationPhone) setReservationPhone(settings.reservationPhone);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -208,11 +223,11 @@ export function ReservationsSection() {
             </div>
             <p className="text-xs text-white/80 mb-3">Prefer booking over the phone?</p>
             <a
-              href="tel:+919972540238"
+              href={`tel:${reservationPhoneLink}`}
               className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-[#9E2336] to-[#C8344B] text-white font-semibold text-xs tracking-wider uppercase hover:from-[#DF9F7E] hover:to-[#DF9F7E] hover:text-black transition-all duration-300 w-full justify-center shadow-lg group cursor-pointer"
             >
               <Phone size={15} strokeWidth={2} className="group-hover:scale-110 transition-transform" />
-              Call +91 99725 40238
+              Call {reservationPhone}
             </a>
           </div>
 
@@ -246,7 +261,7 @@ export function ReservationsSection() {
                   We&apos;ll confirm your table within 24 hours. Check your email or call us directly.
                 </p>
                 <a
-                  href="tel:+919972540238"
+                  href={`tel:${reservationPhoneLink}`}
                   className="inline-flex items-center gap-2 mt-6 text-xs tracking-[0.25em] uppercase text-[#DF9F7E] border border-[#DF9F7E]/40 px-6 py-3 rounded-full hover:bg-[#DF9F7E] hover:text-black transition-all duration-300 font-semibold"
                 >
                   <Phone size={14} /> Call Us
@@ -387,8 +402,8 @@ export function ReservationsSection() {
                 </p>
                 <p className="text-center text-[10px] text-white/40 pt-0.5">
                   Same-day bookings? Call{" "}
-                  <a href="tel:+919972540238" className="text-[#DF9F7E] font-medium hover:underline">
-                    +91 99725 40238
+                  <a href={`tel:${reservationPhoneLink}`} className="text-[#DF9F7E] font-medium hover:underline">
+                    {reservationPhone}
                   </a>
                 </p>
               </form>

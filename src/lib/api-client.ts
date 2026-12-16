@@ -39,6 +39,10 @@ export class ApiClient {
     return this.request<{ success: boolean; items: MenuItem[] }>("/api/v1/menu", { cache: "no-store" });
   }
 
+  static async getPublicSiteSettings(): Promise<{ success: boolean; reservationPhone?: string }> {
+    return this.request<{ success: boolean; reservationPhone?: string }>("/api/v1/settings", { cache: "no-store" });
+  }
+
   /**
    * Submit a new reservation.
    */
@@ -117,6 +121,27 @@ export class ApiClient {
     if (failedPage) throw new Error(failedPage.error || "Unable to load all menu items.");
 
     return { ...firstPage, items: [firstPage, ...remainingPages].flatMap((page) => page.items) };
+  }
+
+  static async getAdminSiteSettings(): Promise<{
+    success: boolean;
+    reservationPhone?: string;
+    error?: string;
+    status?: number;
+  }> {
+    return this.request("/api/admin/settings", { cache: "no-store" });
+  }
+
+  static async updateAdminSiteSettings(reservationPhone: string): Promise<{
+    success: boolean;
+    reservationPhone?: string;
+    error?: string;
+    status?: number;
+  }> {
+    return this.request("/api/admin/settings", {
+      method: "PUT",
+      body: JSON.stringify({ reservationPhone }),
+    });
   }
 
   static async createMenuItem(data: Partial<MenuItem>): Promise<any> {

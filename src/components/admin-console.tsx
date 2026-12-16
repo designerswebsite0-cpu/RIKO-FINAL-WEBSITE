@@ -4,10 +4,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { MenuItem, MenuStatus, Reservation, ReservationStatus, Reel } from "@/types/domain";
+import { DEFAULT_RESERVATION_PHONE } from "@/types/domain";
 import logo from "@/assets/riko-logo.png";
 import { ApiClient } from "@/lib/api-client";
 
-type View = "reservations" | "menu" | "reels";
+type View = "reservations" | "menu" | "reels" | "settings";
 type DashboardItem = Reservation | MenuItem | Reel;
 type MenuCategoryFilter = "All" | MenuItem["category"];
 
@@ -59,6 +60,8 @@ export function AdminConsole() {
   const [error, setError] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [reservationPhone, setReservationPhone] = useState(DEFAULT_RESERVATION_PHONE);
+  const [settingsSaved, setSettingsSaved] = useState(false);
   const router = useRouter();
 
   const fetchData = useCallback(async (currentView: View) => {
@@ -71,6 +74,8 @@ export function AdminConsole() {
         json = await ApiClient.getAdminMenu();
       } else if (currentView === "reels") {
         json = await ApiClient.getAdminReels();
+      } else if (currentView === "settings") {
+        json = await ApiClient.getAdminSiteSettings();
       } else {
         json = await ApiClient.getAdminReservations();
       }
@@ -81,7 +86,13 @@ export function AdminConsole() {
       }
 
       if (!json.success) throw new Error((json as any).error || "Unable to load dashboard data.");
-      setData(Array.isArray(json.items) ? json.items : []);
+      if (currentView === "settings") {
+        setReservationPhone(json.reservationPhone || DEFAULT_RESERVATION_PHONE);
+        setSettingsSaved(false);
+        setData([]);
+      } else {
+        setData(Array.isArray(json.items) ? json.items : []);
+      }
     } catch (err) {
       setData([]);
       setError(err instanceof Error ? err.message : "Unable to load dashboard data.");
@@ -164,6 +175,28 @@ export function AdminConsole() {
   async function handleLogout() {
     await ApiClient.adminLogout();
     router.push("/admin");
+  }
+
+  async function saveReservationPhone(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSavingId("reservation_phone");
+    setError("");
+    setSettingsSaved(false);
+
+    try {
+      const json = await ApiClient.updateAdminSiteSettings(reservationPhone);
+      if (json.status === 401) {
+        router.push("/admin");
+        return;
+      }
+      if (!json.success) throw new Error(json.error || "Unable to save reservation phone.");
+      setReservationPhone(json.reservationPhone || reservationPhone);
+      setSettingsSaved(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to save reservation phone.");
+    } finally {
+      setSavingId(null);
+    }
   }
 
   async function updateReservationStatus(id: string, status: ReservationStatus) {
@@ -322,7 +355,7 @@ export function AdminConsole() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {(["reservations", "menu", "reels"] as View[]).map((tab) => (
+            {(["reservations", "menu", "reels", "settings"] as View[]).map((tab) => (
               <button
                 key={tab}
                 onClick={() => {
@@ -351,19 +384,19 @@ export function AdminConsole() {
       <section className="mx-auto max-w-[1500px] px-5 py-8 lg:px-10">
         <div className="grid gap-4 md:grid-cols-4">
           <Metric label="Current view" value={view} />
-          <Metric label="Records" value={stats.total} />
+          <Metric label={view === "settings" ? "Setting" : "Records"} value={view === "settings" ? "Reservation phone" : stats.total} />
           <Metric
-            label={view === "reservations" ? "Unread" : view === "menu" ? "Published" : "Video Reels"}
-            value={view === "reservations" ? stats.unread : view === "menu" ? stats.published : reelsList.length}
+            label={view === "settings" ? "Current number" : view === "reservations" ? "Unread" : view === "menu" ? "Published" : "Video Reels"}
+            value={view === "settings" ? reservationPhone : view === "reservations" ? stats.unread : view === "menu" ? stats.published : reelsList.length}
           />
-          <Metric label={view === "reservations" ? "Upcoming" : "Collection"} value={view === "reservations" ? stats.upcoming : view === "menu" ? "Menu" : "Social"} />
+          <Metric label={view === "settings" ? "Collection" : view === "reservations" ? "Upcoming" : "Collection"} value={view === "settings" ? "Site" : view === "reservations" ? stats.upcoming : view === "menu" ? "Menu" : "Social"} />
         </div>
 
         <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[10px] uppercase tracking-[0.45em] text-[#DF9F7E]">Service desk</p>
             <h2 className="mt-3 font-display text-5xl capitalize text-sand md:text-6xl">
-              {view === "reservations" ? "Reservations" : view === "menu" ? "Menu CMS" : "Reels CMS"}
+              {view === "reservations" ? "Reservations" : view === "menu" ? "Menu CMS" : view === "reels" ? "Reels CMS" : "Site Settings"}
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-7 text-sand/55">
@@ -371,7 +404,9 @@ export function AdminConsole() {
               ? "Review new table requests, track guest details, and move each booking through the host workflow."
               : view === "menu"
               ? "Edit menu items by category. Saving writes to Firebase, and the public menu reads the same collection."
-              : "Manage the 6 social media video reels displayed on the website. Videos and thumbnail images are stored on Cloudinary."}
+              : view === "reels"
+              ? "Manage the 6 social media video reels displayed on the website. Videos and thumbnail images are stored on Cloudinary."
+              : "Update the phone number guests see when they contact RIKO about a reservation."}
           </p>
         </div>
 
@@ -407,13 +442,47 @@ export function AdminConsole() {
           </div>
         )}
 
+        {view === "settings" && (
+          <form onSubmit={saveReservationPhone} className="mt-8 max-w-2xl border border-border bg-[#1C0408]/30 p-5 sm:p-6">
+            <label htmlFor="reservation-phone" className="block text-[10px] uppercase tracking-[0.35em] text-[#DF9F7E]">
+              Reservation phone number
+            </label>
+            <p className="mt-2 text-sm leading-6 text-sand/50">
+              Use an international country code, for example +91 99725 40238.
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <input
+                id="reservation-phone"
+                type="tel"
+                autoComplete="tel"
+                value={reservationPhone}
+                onChange={(event) => {
+                  setReservationPhone(event.target.value);
+                  setSettingsSaved(false);
+                }}
+                maxLength={32}
+                required
+                className="min-w-0 flex-1 border border-border bg-background px-4 py-3 text-sm text-sand outline-none transition-colors focus:border-[#DF9F7E]"
+              />
+              <button
+                type="submit"
+                disabled={savingId === "reservation_phone"}
+                className="border border-[#DF9F7E]/70 bg-[#DF9F7E] px-6 py-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#220408] transition-colors hover:bg-[#f0b79b] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {savingId === "reservation_phone" ? "Saving…" : "Save number"}
+              </button>
+            </div>
+            {settingsSaved && <p role="status" className="mt-3 text-xs text-emerald-200">Reservation phone saved.</p>}
+          </form>
+        )}
+
         {error && (
           <div className="mt-6 border border-red-400/30 bg-red-950/30 px-4 py-3 text-sm text-red-100">
             {error}
           </div>
         )}
 
-        <div className="mt-8">
+        {view !== "settings" && <div className="mt-8">
           {loading ? (
             <div className="grid gap-4">
               {[0, 1, 2].map((item) => (
@@ -482,7 +551,7 @@ export function AdminConsole() {
               ))}
             </div>
           )}
-        </div>
+        </div>}
       </section>
     </main>
   );
